@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ريتريت الراحة الحقيقية | تركيا ٢٠٢٦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F2EDE4;
+    --warm: #E8DDD0;
+    --bark: #8B6E52;
+    --deep: #3D2B1F;
+    --moss: #5C6B4A;
+    --stone: #9E9488;
+    --cream: #FAF7F2;
+    --gold: #C4965A;
+    --gold-light: #E8C494;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Noto Naskh Arabic', serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(139,110,82,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(92,107,74,0.25) 0%, transparent 50%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, rgba(196,150,90,0.08) 0%, transparent 70%);
+  }
+
+  .hero-lines {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 60px,
+      rgba(242,237,228,1) 60px, rgba(242,237,228,1) 61px
+    );
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 4rem 2rem;
+    max-width: 700px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    color: var(--gold-light);
+    border: 1px solid rgba(196,150,90,0.4);
+    padding: 6px 20px;
+    border-radius: 40px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1.2s 0.1s ease both;
+  }
+
+  .hero-q {
+    font-family: 'Lateef', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: var(--sand);
+    line-height: 1.25;
+    margin-bottom: 2rem;
+    animation: fadeUp 1.2s 0.2s ease both;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(242,237,228,0.65);
+    line-height: 2;
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    animation: fadeUp 1.2s 0.35s ease both;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--deep);
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 16px 42px;
+    border-radius: 60px;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+    animation: fadeUp 1.2s 0.5s ease both;
+    cursor: pointer;
+    border: none;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    color: rgba(242,237,228,0.35); font-size: 0.75rem; letter-spacing: 0.2em;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: pulse 2.5s ease infinite;
+  }
+  .scroll-dot { width: 1px; height: 40px; background: rgba(242,237,228,0.2); }
+
+  /* INTRO STRIP */
+  .strip {
+    background: var(--bark);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .strip-item {
+    color: var(--sand);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.9;
+  }
+  .strip-icon { font-size: 1.1rem; }
+
+  /* SECTION BASE */
+  section { padding: 5rem 2rem; }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    color: var(--bark);
+    text-align: center;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Lateef', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    color: var(--deep);
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 2.1;
+    color: #5a4a3e;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+  }
+
+  /* WHAT'S INCLUDED */
+  .includes-bg { background: var(--sand); }
+
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .include-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid rgba(139,110,82,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .include-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(61,43,31,0.08); }
+
+  .include-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .include-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+
+  .include-desc {
+    font-size: 0.9rem;
+    color: var(--stone);
+    line-height: 1.8;
+  }
+
+  /* TIMELINE */
+  .timeline { background: var(--cream); }
+
+  .days-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .day-tab {
+    padding: 8px 22px;
+    border-radius: 40px;
+    border: 1px solid var(--bark);
+    background: transparent;
+    color: var(--bark);
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .day-tab.active, .day-tab:hover {
+    background: var(--bark);
+    color: var(--cream);
+  }
+
+  .day-content { display: none; animation: fadeUp 0.4s ease; }
+  .day-content.active { display: block; }
+
+  .schedule-list { list-style: none; max-width: 560px; margin: 0 auto; }
+  .schedule-list li {
+    display: flex;
+    gap: 1.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(139,110,82,0.1);
+    align-items: flex-start;
+  }
+  .schedule-list li:last-child { border-bottom: none; }
+
+  .sched-time {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    min-width: 70px;
+    padding-top: 3px;
+  }
+
+  .sched-text {
+    font-size: 0.98rem;
+    color: var(--deep);
+    line-height: 1.7;
+  }
+
+  /* QUOTE */
+  .quote-section {
+    background: var(--moss);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: 'Lateef', serif;
+    font-size: 5rem;
+    color: rgba(242,237,228,0.2);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .quote-text {
+    font-family: 'Lateef', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    color: var(--sand);
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .quote-attr { font-size: 0.85rem; color: rgba(242,237,228,0.5); letter-spacing: 0.15em; }
+
+  /* PRICING / BOOKING */
+  .pricing-section { background: var(--cream); }
+
+  .pricing-card {
+    background: var(--deep);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute; top: -60px; left: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,150,90,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .price-label { font-size: 0.75rem; letter-spacing: 0.25em; color: var(--gold); margin-bottom: 0.75rem; }
+
+  .price-main {
+    font-family: 'Lateef', serif;
+    font-size: 3.5rem;
+    color: var(--sand);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-note { font-size: 0.85rem; color: var(--stone); margin-bottom: 2rem; }
+
+  .price-includes {
+    list-style: none;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .price-includes li {
+    font-size: 0.95rem;
+    color: rgba(242,237,228,0.8);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .check { color: var(--gold); font-size: 1rem; }
+
+  .price-divider {
+    border: none; border-top: 1px solid rgba(242,237,228,0.1);
+    margin: 2rem 0;
+  }
+
+  /* PAYMENT FORM */
+  .payment-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label { font-size: 0.78rem; color: rgba(242,237,228,0.55); letter-spacing: 0.05em; }
+
+  .form-input {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(242,237,228,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--sand);
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    direction: rtl;
+  }
+  .form-input::placeholder { color: rgba(242,237,228,0.25); }
+  .form-input:focus { border-color: var(--gold); }
+
+  .card-row {
+    display: grid;
+    grid-template-columns: 1fr 80px 70px;
+    gap: 0.75rem;
+  }
+
+  .payment-methods {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .pay-method {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid rgba(242,237,228,0.15);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: rgba(242,237,228,0.5);
+    font-size: 0.82rem;
+    background: transparent;
+    font-family: 'Noto Naskh Arabic', serif;
+  }
+  .pay-method.selected, .pay-method:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(196,150,90,0.08);
+  }
+
+  .pay-icon { font-size: 1.2rem; display: block; margin-bottom: 3px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .submit-btn:active { transform: scale(0.99); }
+
+  .secure-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(242,237,228,0.3);
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .spots-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(196,150,90,0.12);
+    border: 1px solid rgba(196,150,90,0.3);
+    border-radius: 40px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .pulse-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse-dot 1.8s ease infinite;
+    flex-shrink: 0;
+  }
+
+  /* SUCCESS MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(61,43,31,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.3s ease; }
+
+  .modal-box {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+  .modal-title {
+    font-family: 'Lateef', serif;
+    font-size: 2.2rem;
+    color: var(--deep);
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-text { font-size: 0.98rem; color: var(--stone); line-height: 1.9; margin-bottom: 2rem; }
+
+  .modal-close {
+    background: var(--deep);
+    color: var(--sand);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--sand); }
+
+  .faq-list { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+
+  .faq-item {
+    background: var(--cream);
+    border-radius: 14px;
+    border: 1px solid rgba(139,110,82,0.12);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1.1rem 1.5rem;
+    text-align: right;
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--deep);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .faq-arrow {
+    font-size: 1.2rem;
+    color: var(--bark);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    font-size: 0.93rem; color: var(--stone); line-height: 1.9;
+    padding: 0 1.5rem;
+    transition: max-height 0.35s ease, padding 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.25rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Lateef', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-text { font-size: 0.82rem; color: rgba(242,237,228,0.3); line-height: 2; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  /* REVEAL ON SCROLL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .card-row { grid-template-columns: 1fr 1fr; }
+    .card-row .form-group:first-child { grid-column: 1 / -1; }
+    .strip { gap: 1rem; }
+    .pricing-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <span class="hero-label">ريتريت الراحة الحقيقية ✦ ٣ يوليو ٢٠٢٦ · تركيا</span>
+    <h1 class="hero-q">متى كانت آخر مرة<br>شعرت فيها بالراحة فعلًا؟</h1>
+    <p class="hero-sub">ليس إجازة مليئة بالخطط. وليس عطلة نهاية أسبوع تنتهي وأنت أكثر إرهاقًا. راحة حقيقية.</p>
+    <button class="hero-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+      احجز مكانك الآن
+    </button>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    اكتشف أكثر
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><span class="strip-icon">📍</span> وسط الطبيعة التركية</div>
+  <div class="strip-item"><span class="strip-icon">📅</span> ٣ - ٥ يوليو ٢٠٢٦</div>
+  <div class="strip-item"><span class="strip-icon">👥</span> مجموعة صغيرة ومنتقاة</div>
+  <div class="strip-item"><span class="strip-icon">🌿</span> تجربة شاملة</div>
+</div>
+
+<!-- STORY -->
+<section>
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">القصة</span>
+      <h2 class="section-title">لأن الإرهاق لم يعد استثناءً</h2>
+      <p class="section-body">
+        إذا كنت تشعر أن ضغوط العمل، والمسؤوليات اليومية، وسرعة الحياة الحديثة بدأت تستنزف طاقتك —
+        فهذا اللقاء صُمم خصيصًا لك.
+        <br><br>
+        ندعوك إلى تجربة تمتد لثلاثة أيام في قلب الطبيعة التركية، بعيدًا عن ضجيج المدن والشاشات والالتزامات اليومية.
+        <br><br>
+        هذه ليست مجرد رحلة. إنها فرصة حقيقية للتوقف، واستعادة طاقتك، والخروج بأدوات عملية تساعدك على التعامل مع ضغوط الحياة.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDES -->
+<section class="includes-bg">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">ما ستعيشه</span>
+      <h2 class="section-title">تجربة متكاملة من الداخل</h2>
+    </div>
+    <div class="includes-grid">
+      <div class="include-card reveal">
+        <span class="include-icon">🌿</span>
+        <div class="include-name">يوغا وحركة واعية</div>
+        <div class="include-desc">جلسات يومية مع مدربة متخصصة لإعادة الاتصال بجسدك وحاضرك.</div>
+      </div>
+      <div class="include-card reveal">
+        <span class="include-icon">🌬️</span>
+        <div class="include-name">تمارين التنفس العميق</div>
+        <div class="include-desc">تقنيات مجربة تساعد على تهدئة الجهاز العصبي وتقليل التوتر المتراكم.</div>
+      </div>
+      <div class="include-card reveal">
+        <span class="include-icon">🧠</span>
+        <div class="include-name">جلسات التروما والإرهاق</div>
+        <div class="include-desc">مع مختص معتمد لفهم الضغوط المتراكمة والتعامل معها بطريقة صحية وعملية.</div>
+      </div>
+      <div class="include-card reveal">
+        <span class="include-icon">🌄</span>
+        <div class="include-name">وقت حر في الطبيعة</div>
+        <div class="include-desc">للتأمل والمشي والعودة إلى إيقاع أبطأ، بعيدًا عن الشاشات والضجيج.</div>
+      </div>
+      <div class="include-card reveal">
+        <span class="include-icon">🤍</span>
+        <div class="include-name">مجتمع صغير وداعم</div>
+        <div class="include-desc">أشخاص يبحثون عن الراحة والتوازن مثلك تمامًا — في بيئة آمنة وحميمة.</div>
+      </div>
+      <div class="include-card reveal">
+        <span class="include-icon">🍃</span>
+        <div class="include-name">أدوات عملية للحياة</div>
+        <div class="include-desc">تخرج بأدوات تستخدمها فعلًا في حياتك اليومية بعد العودة.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">البرنامج</span>
+      <h2 class="section-title">ثلاثة أيام مصممة بعناية</h2>
+    </div>
+    <div class="days-tabs reveal">
+      <button class="day-tab active" onclick="showDay(0, this)">اليوم الأول</button>
+      <button class="day-tab" onclick="showDay(1, this)">اليوم الثاني</button>
+      <button class="day-tab" onclick="showDay(2, this)">اليوم الثالث</button>
+    </div>
+    <div class="day-content active" id="day-0">
+      <ul class="schedule-list">
+        <li><span class="sched-time">٤:٠٠ م</span><span class="sched-text">الوصول والترحيب في فضاء هادئ، تعارف خفيف وشاي أعشاب</span></li>
+        <li><span class="sched-time">٦:٠٠ م</span><span class="sched-text">جلسة يوغا لطيفة للوصول والتأقلم مع المكان والجسد</span></li>
+        <li><span class="sched-time">٧:٣٠ م</span><span class="sched-text">عشاء مشترك وتعارف غير رسمي في الهواء الطلق</span></li>
+        <li><span class="sched-time">٩:٠٠ م</span><span class="sched-text">جلسة تنفس جماعية مسائية وتأمل مرئي قصير للنوم</span></li>
+      </ul>
+    </div>
+    <div class="day-content" id="day-1">
+      <ul class="schedule-list">
+        <li><span class="sched-time">٧:٠٠ ص</span><span class="sched-text">يوغا الصباح مع شروق الشمس — تمارين حركة واعية خفيفة</span></li>
+        <li><span class="sched-time">٩:٠٠ ص</span><span class="sched-text">فطور مشترك وجلسة تنفس عميق</span></li>
+        <li><span class="sched-time">١١:٠٠ ص</span><span class="sched-text">جلسة جماعية مع المختص: فهم مصادر الإرهاق والتوتر</span></li>
+        <li><span class="sched-time">١:٠٠ م</span><span class="sched-text">وقت حر — مشي في الطبيعة أو راحة أو كتابة شخصية</span></li>
+        <li><span class="sched-time">٤:٠٠ م</span><span class="sched-text">ورشة عملية: أدوات للتعامل مع الضغوط اليومية</span></li>
+        <li><span class="sched-time">٧:٣٠ م</span><span class="sched-text">عشاء وسهرة هادئة تحت النجوم</span></li>
+      </ul>
+    </div>
+    <div class="day-content" id="day-2">
+      <ul class="schedule-list">
+        <li><span class="sched-time">٧:٠٠ ص</span><span class="sched-text">ممارسة صامتة — تأمل أو مشي منفرد في الطبيعة</span></li>
+        <li><span class="sched-time">٩:٠٠ ص</span><span class="sched-text">جلسة يوغا نهائية وفطور مشترك أخير</span></li>
+        <li><span class="sched-time">١١:٠٠ ص</span><span class="sched-text">دائرة الإغلاق: شاركوا ما تحملون معكم للبيت</span></li>
+        <li><span class="sched-time">١:٠٠ م</span><span class="sched-text">غداء الوداع والمغادرة</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section reveal">
+  <span class="quote-mark">"</span>
+  <p class="quote-text">ربما حان الوقت أن تمنح نفسك ما تمنحه للجميع دائمًا: بعض الاهتمام.</p>
+  <span class="quote-attr">✦ ريتريت الراحة الحقيقية</span>
+</div>
+
+<!-- PRICING & BOOKING -->
+<section class="pricing-section" id="booking">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">الحجز</span>
+      <h2 class="section-title">احجز مكانك</h2>
+      <p class="section-body">المقاعد محدودة للحفاظ على جودة التجربة لكل مشارك.</p>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="spots-badge">
+        <div class="pulse-dot"></div>
+        ٣ مقاعد متبقية فقط
+      </div>
+      <div class="price-label">سعر التجربة الكاملة</div>
+      <div class="price-main">٥٠٠ $</div>
+      <div class="price-note">للشخص الواحد · يشمل الإقامة والوجبات والبرنامج كاملًا</div>
+      <ul class="price-includes">
+        <li><span class="check">✓</span> إقامة ٣ ليالٍ في قلب الطبيعة</li>
+        <li><span class="check">✓</span> ٣ وجبات يومية صحية</li>
+        <li><span class="check">✓</span> جميع الجلسات والورش</li>
+        <li><span class="check">✓</span> مواد داعمة بعد الريتريت</li>
+        <li><span class="check">✓</span> مجموعة دعم مستمرة بعد العودة</li>
+      </ul>
+      <hr class="price-divider">
+
+      <div style="font-size:0.9rem; color:rgba(242,237,228,0.6); margin-bottom:1.25rem; line-height:1.8;">
+        سجّل بياناتك وسنتواصل معك خلال ٢٤ ساعة لتأكيد الحجز وإتمام الدفع.
+      </div>
+
+      <div class="payment-form" id="paymentForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">الاسم الكامل</label>
+            <input class="form-input" type="text" placeholder="محمد أحمد" id="fullname">
+          </div>
+          <div class="form-group">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input class="form-input" type="email" placeholder="name@email.com" dir="ltr" id="email">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">رقم الواتساب</label>
+            <input class="form-input" type="tel" placeholder="+966 5X XXX XXXX" dir="ltr" id="phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">المدينة</label>
+            <select class="form-input" id="country">
+              <option value="">اختر...</option>
+              <option>الرياض</option><option>جدة</option><option>الدمام</option>
+              <option>مكة المكرمة</option><option>المدينة المنورة</option>
+              <option>أبها</option><option>تبوك</option><option>أخرى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">كيف سمعت عنا؟</label>
+          <select class="form-input" id="source">
+            <option value="">اختر...</option>
+            <option>انستقرام</option><option>تويتر / X</option><option>تيك توك</option>
+            <option>يوتيوب</option><option>توصية من صديق</option><option>أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">هل هناك شيء تودّ مشاركته معنا؟ (اختياري)</label>
+          <textarea class="form-input" id="message" rows="3" placeholder="أي تساؤل أو ملاحظة..." style="resize:none; line-height:1.8;"></textarea>
+        </div>
+
+        <button class="submit-btn" onclick="handleSubmit()">
+          ✉️  سجّل اهتمامك الآن
+        </button>
+        <div class="secure-note">🔒 معلوماتك محفوظة ولن تُشارك مع أي جهة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">أسئلة شائعة</span>
+      <h2 class="section-title">كل ما تريد معرفته</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما المستوى المطلوب لليوغا؟
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">لا يُشترط أي خبرة سابقة. الجلسات مصممة للمبتدئين وتُراعي كل المستويات. الهدف هو الاتصال بالجسد، لا الأداء.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما الذي يشمله السعر؟
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">يشمل السعر الإقامة الكاملة (٣ ليالٍ)، جميع الوجبات، وكل جلسات وورش البرنامج. لا تكاليف خفية.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          هل يمكن الإلغاء والاسترداد؟
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">نعم. في حال الإلغاء قبل ٣٠ يومًا من موعد الريتريت يُعاد المبلغ كاملًا. قبل ١٥ يومًا يُعاد ٥٠٪. بعد ذلك يمكن تحويل الحجز لشخص آخر.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما هو الحجم الأقصى للمجموعة؟
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">نحافظ على مجموعة صغيرة لا تتجاوز ١٢ مشاركًا لضمان جودة التجربة وعمق التفاعل مع المشرفين.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          ما الاحتياجات التي يجب إحضارها؟
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-a">قائمة مفصلة ستُرسل بعد الحجز. بشكل عام: ملابس مريحة للحركة، دفتر ملاحظات، وانفتاح على التجربة!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✦ ريتريت الراحة</div>
+  <div class="footer-text">
+    للاستفسار والتواصل المباشر<br>
+    <a href="https://wa.me/905395614183" style="color:var(--gold); text-decoration:none;">واتساب: +90 539 561 4183</a><br><br>
+    © ٢٠٢٦ ريتريت الراحة الحقيقية · جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/905395614183" target="_blank" style="
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  width: 58px;
+  height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  z-index: 998;
+  text-decoration: none;
+  transition: transform 0.2s;
+" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  💬
+</a>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">🌿</div>
+    <div class="modal-title">تم الحجز بنجاح</div>
+    <div class="modal-text">
+      شكرًا لثقتك. سيصلك تأكيد الحجز على بريدك الإلكتروني خلال دقائق.
+      <br>نتطلع لاستقبالك في هذه التجربة.
+    </div>
+    <button class="modal-close" onclick="closeModal()">رائع، أراكم هناك 🌿</button>
+  </div>
+</div>
+
+<script>
+  function showDay(index, btn) {
+    document.querySelectorAll('.day-content').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('day-' + index).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function selectMethod(btn) {
+    document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  function formatCard(input) {
+    let v = input.value.replace(/\D/g,'').substring(0,16);
+    input.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+
+  function formatExpiry(input) {
+    let v = input.value.replace(/\D/g,'').substring(0,4);
+    if (v.length > 2) v = v.substring(0,2) + '/' + v.substring(2);
+    input.value = v;
+  }
+
+  function handleSubmit() {
+    const name = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if (!name || !email || !phone) {
+      alert('يرجى تعبئة الاسم والبريد ورقم الواتساب على الأقل.');
+      return;
+    }
+    document.getElementById('successModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('open');
+  }
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
